@@ -6,18 +6,6 @@ import 'package:aurora/data/storage/migrations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
-/// تست‌های بکاپ/بازیابی — بخش دوم انتقاد ۱ (تست نداشتن).
-///
-/// بخش اول (منطق انتخاب ریشه‌ی فرنچایز) در [franchise_root_test.dart]
-/// پوشش داده شد؛ اینجا چرخه‌ی export/import و بکاپ‌های خودکار تست
-/// می‌شوند — دقیقاً همان کدی که باگ‌بودنش یعنی از دست رفتن دیتای کاربر.
-///
-/// روش: باکس‌های Hive روی یک پوشه‌ی موقت دیسک باز می‌شوند تا رفتار
-/// واقعی [Migrations.snapshotFull] و [Migrations.restoreFull] (نه فقط
-/// serialize) تست شود. [DataExport.importFull] قبل از بازیابی خودش
-/// بکاپ خودکار می‌گیرد؛ این رفتار هم پین شده.
-///
-/// توجه: این تست‌ها بدون SDK اجرا نشده‌اند؛ با `flutter test` اجرا کن.
 void main() {
   const boxNames = [
     Boxes.watchStatus,
@@ -124,19 +112,16 @@ void main() {
     test('قبل از بازیابی، از وضعیت فعلی بکاپ خودکار گرفته می‌شود', () async {
       await box(Boxes.watchStatus).putAll({'old': 'watching'});
       await box(Boxes.episodeProgress).putAll({'e9': '1'});
-      final exported = DataExport.buildFull(); // وضعیت S1
+      final exported = DataExport.buildFull();
       final before = Migrations.backupCount();
 
-      // وضعیت فعلی را به S2 عوض کن، بعد S1 را import کن
       await box(Boxes.watchStatus).put('new', 'dropped');
       final result = await DataExport.importFull(exported);
 
       expect(result.ok, isTrue);
       expect(Migrations.backupCount(), before + 1);
       final latest = Migrations.latestBackup()!;
-      // بکاپ، وضعیتِ قبل از بازیابی (S2) را دارد — همان که داشت رونویسی می‌شد
       expect((latest['watch_status'] as Map)['new'], 'dropped');
-      // و وضعیت فعلی، S1 بازیابی‌شده است
       expect(box(Boxes.watchStatus).get('old'), 'watching');
       expect(box(Boxes.watchStatus).get('new'), isNull);
     });
@@ -179,19 +164,15 @@ void main() {
   group('auto-backups', () {
     test('restoreLatestBackup وضعیتِ قبل از آخرین import را برمی‌گرداند',
         () async {
-      // D1
       await box(Boxes.watchStatus).put('e1', 'watching');
       final rawD1 = DataExport.buildFull();
 
-      // D2
       await box(Boxes.watchStatus).clear();
       await box(Boxes.watchStatus).put('e1', 'dropped');
 
-      // importِ D1 → بکاپ خودکار از D2 می‌گیرد، وضعیت فعلی D1 می‌شود
       await DataExport.importFull(rawD1);
       expect(box(Boxes.watchStatus).get('e1'), 'watching');
 
-      // بازیابی از بکاپ → D2 برمی‌گردد
       final ok = await Migrations.restoreLatestBackup();
 
       expect(ok, isTrue);
@@ -203,7 +184,6 @@ void main() {
         await box(Boxes.watchStatus).put('k', 'v$i');
         final raw = DataExport.buildFull();
         await DataExport.importFull(raw);
-        // کلید بکاپ از میلی‌ثانیه ساخته می‌شود؛ فاصله تا کلیدها یکتا بمانند
         await Future<void>.delayed(const Duration(milliseconds: 2));
       }
       expect(Migrations.backupCount(), 3);

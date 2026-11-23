@@ -1,9 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <!-- اعلان قسمت‌های جدید (اندروید ۱۳+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <!-- زمان‌بندی مجدد کار پس‌زمینه بعد از ری‌استارت گوشی -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="Aurora"
@@ -30,7 +28,6 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
-        <!-- هوم‌ویجت Aurora (ادامه تماشا + پخش امروز) -->
         <receiver
             android:name=".AuroraWidgetProvider"
             android:exported="false">

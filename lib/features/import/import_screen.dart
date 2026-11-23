@@ -340,7 +340,6 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   }
 }
 
-/// جدول نگاشت وضعیت‌ها.
 class _MappingTable extends StatelessWidget {
   const _MappingTable();
 
@@ -417,7 +416,6 @@ class _MappingTable extends StatelessWidget {
   }
 }
 
-/// آخرین ایمپورت.
 class _LastImportLine extends ConsumerWidget {
   const _LastImportLine();
 

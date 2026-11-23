@@ -72,7 +72,6 @@ class JikanClient {
     String status,
     int page,
   ) async {
-    // null = کاربر پیدا نشد؛ خطای شبکه/سرور پرتاب می‌شود تا پیام واقعی برسد.
     final res = await _gw.get(
       ApiHost.jikan,
       Uri.parse(

@@ -418,7 +418,6 @@ List<AchievementDef> buildAchievements() {
     60,
     (c) => c.cardsPerRarity.keys.length >= 3,
   );
-  // اچیومنت‌های مخفی — تا باز نشن، اسم و شرطشون معلوم نیست.
   add(
     'hd_ep_10000',
     tr('marathoner'),

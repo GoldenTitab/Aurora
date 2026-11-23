@@ -8,10 +8,8 @@ class AchievementDef {
 
   final bool Function(AchCtx) test;
 
-  /// اچیومنت مخفی: تا باز نشه اسم و شرطش معلوم نیست.
   final bool hidden;
 
-  /// پیشرفت ۰ تا ۱ برای اچیومنت‌های مرحله‌ای؛ null یعنی قابل‌اندازه‌گیری نیست.
   final double Function(AchCtx)? progress;
 
   const AchievementDef({
@@ -26,7 +24,6 @@ class AchievementDef {
     this.progress,
   });
 
-  /// پیشرفت فعلی (۰ تا ۱)؛ اگه قابل‌اندازه‌گیری نباشه، بازشده=۱ و قفل=۰.
   double progressOf(AchCtx ctx, bool unlocked) {
     if (unlocked) return 1.0;
     final f = progress;

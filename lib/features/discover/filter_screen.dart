@@ -67,7 +67,6 @@ Map<String, String> get seasonOptions => {
   'FALL': tr('fall'),
 };
 
-/// وضعیت فیلترهای پیشرفته — بین صفحه‌ی جست‌وجو و فیلتر به اشتراک گذاشته می‌شود.
 class FilterState {
   final String query;
   final Set<String> genresInclude;
@@ -165,10 +164,8 @@ final activeFilterProvider = StateProvider<FilterState?>((ref) => null);
 class FilterScreen extends ConsumerStatefulWidget {
   const FilterScreen({super.key, this.initialQuery, this.initialFilter});
 
-  /// متن جستجویی که از صفحه‌ی جستجو آمده؛ با فیلترها ترکیب می‌شود.
   final String? initialQuery;
 
-  /// فیلترهای قبلی (برای حفظ وضعیت بین بازدیدها).
   final FilterState? initialFilter;
 
   @override
@@ -732,7 +729,6 @@ class _FilterScreenState extends ConsumerState<FilterScreen> {
             onSelected: (s) => setState(() {
               if (s) {
                 selected.add(g);
-                // یه ژانر نمی‌تونه هم شامل باشه هم حذف
                 (exclude ? _genresInclude : _genresExclude).remove(g);
               } else {
                 selected.remove(g);

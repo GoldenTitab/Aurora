@@ -1,18 +1,6 @@
 import 'package:aurora/data/repository/franchise_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// تست‌های منطق انتخاب ریشه‌ی فرنچایز.
-///
-/// این منطق قبلاً inline داخل `_build` بود و حالا در
-/// [FranchiseRepository.pickRootId] متمرکز و تست‌پذیر است (بدون هیچ تغییری
-/// در رفتار).
-///
-/// یادآوری درباره‌ی باگ One Piece/DBZ: ریشه‌دزدی DBZ به‌خاطر رابطه‌ی
-/// CHARACTER بود که آیتم نامرتبط را وارد گراف می‌کرد؛ آن باگ با حذف
-/// CHARACTER از رابطه‌های مجاز حل شده و اینجا فقط semantics موجود
-/// (قدیمی‌ترین main-format) پین می‌شود.
-///
-/// توجه: این تست‌ها بدون SDK اجرا نشده‌اند؛ با `flutter test` اجرا کن.
 void main() {
   Map<String, dynamic> media(
     int id,
@@ -32,9 +20,6 @@ void main() {
 
   group('pickRootId', () {
     test('One Piece: قدیمی‌ترین main-format (خود سریال) ریشه می‌شود', () {
-      // سناریوی واقعی بعد از حذف CHARACTER: DBZ اصلاً وارد آیتم‌ها
-      // نمی‌شود؛ بین One Piece (۱۹۹۹) و MONSTERS (۲۰۲۴) قدیمی‌ترین
-      // main-format یعنی خود One Piece ریشه است.
       final mediaById = {
         21: media(21, 'TV', year: 1999, month: 10, day: 20),
         208: media(208, 'ONA', year: 2024, month: 1, day: 1),
@@ -43,8 +28,6 @@ void main() {
     });
 
     test('تپ روی فیلم فرنچایز: ریشه همان سریال (قدیمی‌ترین main-format) می‌ماند', () {
-      // کاربر روی فیلم تپ می‌زند ولی صفحه‌ی فرنچایز باید با ریشه‌ی
-      // سریال باز شود، نه فیلم.
       final mediaById = {
         500: media(500, 'MOVIE', year: 2022, month: 8, day: 6),
         21: media(21, 'TV', year: 1999, month: 10, day: 20),

@@ -157,8 +157,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
     try {
       await DataReset.resetAll();
-      // همه‌ی stateهای وابسته به دیتای کاربر را از نو می‌سازیم تا UI
-      // بلافاصله وضعیت خالی را نشان بدهد.
       ref.invalidate(watchStatusProvider);
       ref.invalidate(episodeProgressProvider);
       ref.invalidate(myListFranchisesProvider);

@@ -239,13 +239,11 @@ class _LevelTab extends ConsumerWidget {
   }
 }
 
-/// تاریخچه‌ی ۲۰ رویداد اخیر XP.
 class _XpHistory extends ConsumerWidget {
   const _XpHistory();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // با هر تغییر XP رفرش شود
     ref.watch(economyProvider);
     final log = Economy(Hive.box<String>(Boxes.meta)).xpLog();
     if (log.isEmpty) {
@@ -375,7 +373,6 @@ class _MissionsTab extends ConsumerWidget {
   }
 }
 
-/// شمارش معکوس تا ریست روزانه و هفتگی.
 class _ResetCountdowns extends StatelessWidget {
   const _ResetCountdowns();
 
@@ -630,7 +627,6 @@ class _AchievementsTab extends ConsumerWidget {
       cats.putIfAbsent(a.categoryFa, () => []).add(a);
     }
 
-    // تازه بازشده‌ها (۵ تای اخیر)
     final recent = unlocked.toList()
       ..sort(
         (a, b) => (eco.achievementUnlockedAt(b) ?? 0).compareTo(
@@ -643,7 +639,6 @@ class _AchievementsTab extends ConsumerWidget {
           if (d.id == id) d,
     ];
 
-    // نزدیک‌ترین‌ها: قفل ولی پیشرفت > ۰، مرتب بر اساس پیشرفت
     final almost =
         [
           for (final d in all)

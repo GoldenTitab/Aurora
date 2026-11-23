@@ -22,7 +22,7 @@ class CardsTab extends ConsumerStatefulWidget {
 
 class _CardsTabState extends ConsumerState<CardsTab> {
   String _query = '';
-  CardRarity? _rarity; // null = همه
+  CardRarity? _rarity;
   String _sort = 'rarest';
   final _searchCtrl = TextEditingController();
 
@@ -64,7 +64,6 @@ class _CardsTabState extends ConsumerState<CardsTab> {
         );
     }
 
-    // تازه‌ها
     final byId = {for (final c in all) c.charId: c};
     final recent = [
       for (final id in cards.recentIds)

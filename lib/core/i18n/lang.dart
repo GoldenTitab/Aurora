@@ -1,6 +1,5 @@
 import 'strings.dart';
 
-///
 class Lang {
   static String current = 'fa';
 

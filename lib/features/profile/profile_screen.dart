@@ -186,7 +186,6 @@ class _ProfileHeader extends ConsumerWidget {
     );
   }
 
-  /// روزهای همراهی؛ اولین بار که دیده می‌شود ذخیره می‌شود.
   int? _daysWithUs() {
     try {
       final box = Hive.box<String>(Boxes.meta);
@@ -205,7 +204,6 @@ class _ProfileHeader extends ConsumerWidget {
   }
 }
 
-/// آخرین دستاوردهای بازشده (۵ تای اخیر).
 class _LatestAchievements extends ConsumerWidget {
   const _LatestAchievements();
 
@@ -296,7 +294,6 @@ class _LatestAchievements extends ConsumerWidget {
   }
 }
 
-/// ماموریت‌های امروز — فشرده.
 class _TodayMissions extends ConsumerWidget {
   const _TodayMissions();
 
@@ -395,7 +392,6 @@ class _TodayMissions extends ConsumerWidget {
   }
 }
 
-/// پیش‌نمایش آمار.
 class _StatsPreview extends ConsumerWidget {
   const _StatsPreview();
 

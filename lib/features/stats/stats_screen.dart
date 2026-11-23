@@ -77,7 +77,6 @@ class StatsScreen extends ConsumerWidget {
   }
 }
 
-/// نمای کلی: تعداد انیمه، قسمت‌ها، ساعت (تقریبی)، میانگین امتیاز.
 class _OverviewCards extends ConsumerWidget {
   const _OverviewCards({required this.stats});
   final LibraryStats stats;
@@ -183,7 +182,6 @@ class _OverviewCard extends StatelessWidget {
   }
 }
 
-/// هیستوگرام امتیازهای ۱ تا ۱۰.
 class _ScoreHistogram extends ConsumerWidget {
   const _ScoreHistogram();
 
@@ -246,7 +244,6 @@ class _ScoreHistogram extends ConsumerWidget {
   }
 }
 
-/// ژانرهای برتر لیست.
 class _TopGenres extends ConsumerWidget {
   const _TopGenres();
 
@@ -321,7 +318,6 @@ class _TopGenres extends ConsumerWidget {
   }
 }
 
-/// فعالیت ۸ هفته‌ی اخیر.
 class _WeeklyActivity extends ConsumerWidget {
   const _WeeklyActivity();
 
@@ -392,7 +388,6 @@ class _WeeklyActivity extends ConsumerWidget {
   }
 }
 
-/// رکوردها.
 class _Records extends ConsumerWidget {
   const _Records();
 

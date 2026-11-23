@@ -37,7 +37,6 @@ class CoverImage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final u = url;
     if (u == null || u.isEmpty) return _fallback(context);
-    // حالت کم‌مصرف: نصف کیفیت
     final w = ref.watch(dataSaverProvider) ? (cacheWidth / 2).round() : cacheWidth;
     return CachedNetworkImage(
       imageUrl: u,

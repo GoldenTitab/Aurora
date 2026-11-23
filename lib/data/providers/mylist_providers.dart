@@ -115,7 +115,6 @@ final newEpisodesProvider = Provider<List<NewEpisodeItem>>((ref) {
   final out = <NewEpisodeItem>[];
   for (final f in repo.allCachedFranchises()) {
     for (final e in f.entries) {
-      // Only titles the user is actually watching.
       if (statuses[e.id] != WatchStatus.watching) continue;
       final aired = e.airedEpisodes();
       if (aired == null || aired <= 0) continue;

@@ -138,7 +138,6 @@ class _ManualAddSheetState extends ConsumerState<ManualAddSheet> {
     var entry = _pickedEntry;
     if (entry == null) return;
     final key = _keyOf(_picked!);
-    // هشدار تکراری
     final dup = widget.franchise.entries.any(
       (e) => e.anilistId == entry!.anilistId && entry.anilistId > 0,
     );
@@ -318,7 +317,6 @@ class _ManualAddSheetState extends ConsumerState<ManualAddSheet> {
   }
 }
 
-/// قدم دوم: جایگاه، نسبت، یادداشت، پیش‌نمایش و تأیید.
 class _ConfigStep extends StatelessWidget {
   const _ConfigStep({
     required this.data,
@@ -395,7 +393,6 @@ class _ConfigStep extends StatelessWidget {
                 ),
               )
             else ...[
-              // پیش‌نمایش با بج «دستی»
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(

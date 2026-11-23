@@ -4,44 +4,44 @@ import 'migrations.dart';
 
 class DataReset {
   static const List<String> _metaUserPrefixes = [
-    'note:', // یادداشت فرنچایز
-    'enote:', // یادداشت قسمت
-    'uscore:', // نمره‌ی ورودی
-    'frating:', // نمره‌ی فرنچایز
-    'seen:', // قسمت‌های دیده‌شده
-    'ach:', // اچیومنت‌های بازشده
-    'mission_claimed:', // مأموریت‌های claimشده
-    'mx:', // شمارنده‌های مأموریت
-    'stat:', // آمار
-    'manual_entries:', // انیمه‌های دستی اضافه‌شده
-    'card:', // کارت‌های کالکشن
-    'cardinfo:', // اطلاعات کارت‌ها
-    'wo:', // ترتیب دستی تماشا
-    'dismissed_new_ep', // قسمت‌های نادیده‌گرفته‌شده در بنر
-    'heat:', // نقشه‌ی روزهای تماشا (Economy.bumpHeatDay)
-    'xpep:', // قسمت‌هایی که XPشان داده شده؛ اگه بماند بعد از ریست دیگر XP قسمت تعلق نمی‌گیرد
-    'frdone:', // پرچم تکمیل فرنچایز؛ اگه بماند بونوس ۱۰۰ XP تکمیل دیگر داده نمی‌شود
-    'manual_pos:', // جایگاه دلخواه ورودی‌های دستی
-    'manual_note:', // یادداشت ورودی‌های دستی
-    'sh:', // تاریخچه‌ی پیشنهادها و شمارنده‌ی ژانرها (WatchOrderStorage)
-    'notif_aired:', // آخرین قسمت اطلاع‌رسانی‌شده‌ی هر انیمه
+    'note:',
+    'enote:',
+    'uscore:',
+    'frating:',
+    'seen:',
+    'ach:',
+    'mission_claimed:',
+    'mx:',
+    'stat:',
+    'manual_entries:',
+    'card:',
+    'cardinfo:',
+    'wo:',
+    'dismissed_new_ep',
+    'heat:',
+    'xpep:',
+    'frdone:',
+    'manual_pos:',
+    'manual_note:',
+    'sh:',
+    'notif_aired:',
   ];
 
   static const List<String> _metaUserKeys = [
-    'coins', // سکه‌ی شفق
-    'xp_total', // XP کل
-    'xp_log', // تاریخچه‌ی رویدادهای XP
-    'streak_count', // استریک
-    'streak_max', // بیشترین استریک
+    'coins',
+    'xp_total',
+    'xp_log',
+    'streak_count',
+    'streak_max',
     'streak_last',
-    'last_checkin', // آخرین سر زدن روزانه
-    'import_done', // پرچم ایمپورت انجام‌شده
-    'import_last', // زمان آخرین ایمپورت
-    'search_history', // تاریخچه‌ی جست‌وجوهای کاربر
-    'suggestion_cards', // کش کارت‌های پیشنهادشده
-    'last_suggestion', // آخرین پیشنهاد
-    'card_recent', // کارت‌های اخیراً گرفته‌شده
-    'first_launch', // تاریخ اولین اجرا (نمایش «عضویت از» در پروفایل)
+    'last_checkin',
+    'import_done',
+    'import_last',
+    'search_history',
+    'suggestion_cards',
+    'last_suggestion',
+    'card_recent',
+    'first_launch',
   ];
 
   static const List<String> _wipeBoxes = [

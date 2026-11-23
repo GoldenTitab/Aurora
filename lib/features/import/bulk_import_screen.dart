@@ -201,7 +201,6 @@ class _BulkImportScreenState extends ConsumerState<BulkImportScreen> {
     final fr = await _franchiseOf(d);
     if (fr == null || !mounted) return;
     final statuses = ref.read(watchStatusProvider);
-    // تکراری؟
     final dup = _items.any(
       (i) =>
           i != item &&
